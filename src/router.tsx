@@ -57,6 +57,7 @@ import { SettingsPage } from './routes/app/settings/SettingsPage'
 import { HelpPage } from './routes/app/help/HelpPage'
 import { HelpArticlePage } from './routes/app/help/HelpArticlePage'
 import { FeedbackPage } from './routes/app/feedback/FeedbackPage'
+import { AboutPage } from './routes/app/about/AboutPage'
 import { SignupShell } from './routes/public/signup/SignupShell'
 import { Step1AccountPage } from './routes/public/signup/Step1AccountPage'
 import { Step2DetailsPage } from './routes/public/signup/Step2DetailsPage'
@@ -105,6 +106,7 @@ export const router = createBrowserRouter([
       { path: 'help',          Component: HelpPage },
       { path: 'help/:slug',   Component: HelpArticlePage },
       { path: 'feedback',     Component: FeedbackPage },
+      { path: 'about',        Component: AboutPage },
     ],
   },
 ], { basename: import.meta.env.BASE_URL })

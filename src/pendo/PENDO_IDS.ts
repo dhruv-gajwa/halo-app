@@ -116,6 +116,7 @@ export const PENDO_IDS = {
     settings:  'nav.settings',
     help:      'nav.help',
     feedback:  'nav.feedback',
+    about:     'nav.about',
   },
 
   /** Phase 3 top-bar + user-menu targets. */
@@ -311,6 +312,11 @@ export const PENDO_IDS = {
       container: 'help.no-results.container',
       clearLink: 'help.no-results.clear-link',
     },
+  },
+
+  /** About page targets (/app/about). */
+  about: {
+    container: 'about.container',
   },
 
   /** Pendo portal embed on /app/feedback. */
