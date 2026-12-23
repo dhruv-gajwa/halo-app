@@ -8,7 +8,8 @@
  * Search behavior:
  *   - Empty query: render all articles via HelpList (topic-grouped).
  *   - Non-empty query with matches: render filtered articles via HelpList.
- *   - Non-empty query with zero matches: render HelpNoResultsState.
+ *   - Non-empty query with zero matches: render HelpNoResultsState with a few
+ *     suggested articles.
  *
  * No CRUD — Help content is static (D-09 static module, no localStorage key).
  *
@@ -61,7 +62,13 @@ export function HelpPage(): React.JSX.Element {
       <Title order={3}>Help</Title>
       <HelpSearchInput value={query} onChange={setQuery} />
       {filtered.length === 0 && debouncedQuery.trim() !== ''
-        ? <HelpNoResultsState query={debouncedQuery} onClear={() => setQuery('')} />
+        ? (
+          <HelpNoResultsState
+            query={debouncedQuery}
+            onClear={() => setQuery('')}
+            suggestions={allArticles.slice(0, 3)}
+          />
+        )
         : <HelpList articles={filtered} />
       }
     </Stack>

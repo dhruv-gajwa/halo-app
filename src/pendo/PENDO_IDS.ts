@@ -310,6 +310,8 @@ export const PENDO_IDS = {
     noResults: {
       container: 'help.no-results.container',
       clearLink: 'help.no-results.clear-link',
+      // Dynamic-list parameterization: consumers add data-pendo-article-slug={article.slug}.
+      suggestedArticle: 'help.no-results.suggested-article',
     },
   },
 
