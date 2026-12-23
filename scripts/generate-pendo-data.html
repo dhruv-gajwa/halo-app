@@ -240,6 +240,10 @@ const ACCOUNT_DEFS = [
 ]
 // Verify: ACCOUNT_DEFS.reduce((s,a)=>s+a.n, 0) === 100 ✓
 
+// Workspace-permission roles for non-owner visitors (the first visitor per
+// account is the Owner). Mirrors WorkspaceRoleEnum in src/team/schemas.ts.
+const WORKSPACE_ROLES = ['Admin', 'Member', 'Viewer']
+
 // ── Build the 100-visitor roster ──────────────────────────────────────────
 function buildVisitors() {
   const visitors = []
@@ -250,6 +254,7 @@ function buildVisitors() {
       const firstName = FIRST_NAMES[(globalIndex * 7 + i * 3) % FIRST_NAMES.length]
       const lastName  = LAST_NAMES[(globalIndex * 11 + i * 5 + acct.id.length) % LAST_NAMES.length]
       const role      = i === 0 ? 'Product' : ROLES[(i + acct.id.length) % ROLES.length]
+      const workspaceRole = i === 0 ? 'Owner' : WORKSPACE_ROLES[(globalIndex + i) % WORKSPACE_ROLES.length]
       const titleList = JOB_TITLES_BY_ROLE[role]
       const jobTitle  = titleList[(globalIndex + i) % titleList.length]
       const yoe       = 1 + ((globalIndex * 3 + i * 7) % 12)
@@ -267,6 +272,7 @@ function buildVisitors() {
         username:     `${firstName.toLowerCase()}${lastName.toLowerCase()}`,
         jobTitle,
         role,
+        workspaceRole,
         yearsExperience: yoe,
         location,
         primaryUseCase:  USE_CASE_BY_ROLE[role],
@@ -429,6 +435,7 @@ function identifyVisitor(v) {
         username:        v.username,
         jobTitle:        v.jobTitle,
         role:            v.role,
+        workspaceRole:   v.workspaceRole,
         yearsExperience: v.yearsExperience,
         location:        v.location,
         primaryUseCase:  v.primaryUseCase,

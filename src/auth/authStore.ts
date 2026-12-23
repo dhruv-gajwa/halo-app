@@ -38,6 +38,8 @@ import {
 import { verifyPassword } from './passwordHash'
 import { clearWizardDraft } from './wizardSession'
 import { getOrCreateDemoCredentials } from './demoSession'
+import { findTeammateByEmail } from '../team/teamsRepo'
+import type { WorkspaceRole } from '../team/types'
 
 // TODO Phase 4+: subscribe to window.storage events for cross-tab session sync.
 // Phase 2 UI-SPEC does not require multi-tab session revocation; Plan 01-03's
@@ -66,6 +68,16 @@ type AuthState = {
   signOut: () => Promise<void>
 }
 
+/**
+ * Resolve the visitor's workspace-permission role (WorkspaceRoleEnum — distinct
+ * from the functional `Visitor.role`). The workspace owner is always 'Owner';
+ * anyone else falls back to their teammate row's `workspaceRole`, if present.
+ */
+function resolveWorkspaceRole(visitor: Visitor, workspace: Workspace): WorkspaceRole | undefined {
+  if (workspace.ownerVisitorId === visitor.id) return 'Owner'
+  return findTeammateByEmail(workspace.id, visitor.email)?.workspaceRole
+}
+
 export const useAuthStore = create<AuthState>((set, get) => ({
   currentVisitor: null,
   currentWorkspace: null,
@@ -78,6 +90,18 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       signedInAt: new Date().toISOString(),
     }
     writeJSON(K.session(), session)
+    if (typeof pendo !== 'undefined') {
+      const workspaceRole = resolveWorkspaceRole(visitor, workspace)
+      pendo.identify({
+        visitor: {
+          id: visitor.id,
+          ...(workspaceRole !== undefined && { workspaceRole }),
+        },
+        account: {
+          id: workspace.id,
+        },
+      })
+    }
     set({
       currentVisitor: visitor,
       currentWorkspace: workspace,
