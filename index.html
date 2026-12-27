@@ -30,12 +30,8 @@
       }
     })();
   </script>
-  <script>
-
-    const pendoApiKeyMap = {
-      mango: 'b353659b-79d6-4756-bc74-f5b53e2806b2',
-      voc: '3c925907-1256-4c72-bb40-85c5fb35cba5'
-    }
+  <script type="module">
+    import { buildId } from '/src/pendo-build.js';
 
     const currentEnv = 'mango';
 
@@ -49,6 +45,7 @@
         z = e.getElementsByTagName(n)[0]; z.parentNode.insertBefore(y, z);
       })(window, document, 'script', 'pendo');
       pendo.initialize({
+        buildId,
         visitor: {
           id: 'Dhruv', // Required if user is logged in
           email: 'dhruv.gajwa@pendo.io',        // Recommended if using Pendo Feedback, or NPS Email
@@ -65,7 +62,7 @@
           creationDate: '2021-01-01' // Optional
         }
       });
-    })(pendoApiKeyMap[currentEnv]);
+    })('ba3c927f-2826-4160-9f8f-372df9bd20bc');
   </script>
 </head>
 
