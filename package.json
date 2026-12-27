@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "pendo build create --manifest=.pendo-build/manifest.json --output=src/pendo-build.js && tsc -b && vite build && npm run pendo:register",
+    "pendo:register": "pendo build register --manifest=.pendo-build/manifest.json --apiKey=ba3c927f-2826-4160-9f8f-372df9bd20bc --env=io --endpoint=https://data.pendo-dev.pendo-dev.com",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json"
@@ -31,6 +32,7 @@
     "zustand": "^5.0.13"
   },
   "devDependencies": {
+    "@pendo/web-sdk": "https://registry.npmjs.org/@pendo/web-sdk/-/web-sdk-2.355.1.tgz",
     "@playwright/test": "^1.60.0",
     "@types/node": "^26.1.1",
     "@types/react": "^19.1.0",
