@@ -36,6 +36,7 @@ export function ChatPanel({ onClose }: ChatPanelProps): React.JSX.Element {
   const [errorText, setErrorText] = useState<string | null>(null)
   const [isSending, setIsSending] = useState(false)
   const viewportRef = useRef<HTMLDivElement>(null)
+  const conversationIdRef = useRef<string>(crypto.randomUUID())
 
   const canSend = draft.trim().length > 0 && !isSending && !!workspaceId
 
@@ -56,6 +57,14 @@ export function ChatPanel({ onClose }: ChatPanelProps): React.JSX.Element {
     setMessages(nextHistory)
 
     if (typeof pendo !== 'undefined') {
+      pendo.trackAgent('prompt', {
+        agentId: '5GE6Dud31kyChNs2dKrCrqAhkQU',
+        conversationId: conversationIdRef.current,
+        messageId: userMessage.id,
+        content: text,
+        suggestedPrompt: false,
+        fileUploaded: false,
+      })
       pendo.track('agent_chat_message_sent', { messageLength: text.length })
     }
 
@@ -68,6 +77,12 @@ export function ChatPanel({ onClose }: ChatPanelProps): React.JSX.Element {
       const assistantMessage = appendMessage(workspaceId, { role: 'assistant', content: fullReply })
       setMessages((prev) => [...prev, assistantMessage])
       if (typeof pendo !== 'undefined') {
+        pendo.trackAgent('agent_response', {
+          agentId: '5GE6Dud31kyChNs2dKrCrqAhkQU',
+          conversationId: conversationIdRef.current,
+          messageId: assistantMessage.id,
+          content: fullReply,
+        })
         pendo.track('agent_chat_response_received', { messageLength: fullReply.length })
       }
     } catch (err) {
@@ -93,6 +108,7 @@ export function ChatPanel({ onClose }: ChatPanelProps): React.JSX.Element {
     clearMessages(workspaceId)
     setMessages([])
     setErrorText(null)
+    conversationIdRef.current = crypto.randomUUID()
     if (typeof pendo !== 'undefined') pendo.track('agent_chat_cleared', {})
   }
 
