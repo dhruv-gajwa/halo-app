@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "pendo build create --manifest=.pendo-build/manifest.json --output=src/pendo-build.js && tsc -b && vite build && npm run pendo:register",
-    "pendo:register": "pendo build register --manifest=.pendo-build/manifest.json --apiKey=ba3c927f-2826-4160-9f8f-372df9bd20bc --env=io --endpoint=https://data.pendo-dev.pendo-dev.com",
+    "pendo:register": "pendo build register --manifest=.pendo-build/manifest.json --apiKey=b0c57ba4-18a9-4242-b939-30cf48acf2b0 --env=io --endpoint=https://data.pendo-dev.pendo-dev.com",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json"
