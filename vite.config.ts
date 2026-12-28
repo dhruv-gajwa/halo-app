@@ -3,6 +3,20 @@ import react from '@vitejs/plugin-react'
 import Anthropic from '@anthropic-ai/sdk'
 import { copyFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { init, setIdentity, shutdown } from 'pendo-server-sdk'
+
+init({
+  apiKey: 'b0c57ba4-18a9-4242-b939-30cf48acf2b0',
+  agentId: '3BXwwxMfcd2-X7-iIaZhm4N6IT4',
+  endpoint: 'https://app.pendo-dev.pendo-dev.com',
+  autoPatch: true,
+})
+
+for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+  process.once(signal, () => {
+    void shutdown().finally(() => process.exit())
+  })
+}
 
 const CHAT_MODEL = 'claude-opus-4-8'
 const CHAT_SYSTEM_PROMPT =
@@ -42,6 +56,18 @@ function chatProxyPlugin(apiKey: string | undefined) {
           res.end(JSON.stringify({ error: 'ANTHROPIC_API_KEY is not set in .env' }))
           return
         }
+
+        const headerValue = (name: string) => {
+          const value = req.headers[name]
+          return Array.isArray(value) ? value[0] : value
+        }
+        // TODO: map visitorId to the visitor id your Pendo web snippet uses.
+        // TODO: map accountId to the Pendo account id.
+        // TODO: pass conversationId once the chat request carries a thread or conversation id.
+        setIdentity({
+          visitorId: headerValue('x-user-id'),
+          accountId: headerValue('x-account-id'),
+        })
 
         let body = ''
         req.on('data', (chunk) => {
@@ -93,6 +119,10 @@ function chatProxyPlugin(apiKey: string | undefined) {
           })()
         })
       }
+
+      server.httpServer?.on('close', () => {
+        void shutdown()
+      })
 
       server.middlewares.use('/api/chat/stream', handler)
     },
