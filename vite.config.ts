@@ -6,7 +6,7 @@ import { resolve } from 'node:path'
 import { init, setIdentity, shutdown } from 'pendo-server-sdk'
 
 init({
-  apiKey: 'b0c57ba4-18a9-4242-b939-30cf48acf2b0',
+  apiKey: '2e5bebd0-d8f3-44e7-aa94-79aefd79fbca',
   agentId: '3BXwwxMfcd2-X7-iIaZhm4N6IT4',
   endpoint: 'https://app.pendo-dev.pendo-dev.com',
   autoPatch: true,
