@@ -58,7 +58,7 @@ export function ChatPanel({ onClose }: ChatPanelProps): React.JSX.Element {
 
     if (typeof pendo !== 'undefined') {
       pendo.trackAgent('prompt', {
-        agentId: '5GE6Dud31kyChNs2dKrCrqAhkQU',
+        agentId: 'XorcvsIg4tL10T8II4xvBoQolu8',
         conversationId: conversationIdRef.current,
         messageId: userMessage.id,
         content: text,
@@ -78,7 +78,7 @@ export function ChatPanel({ onClose }: ChatPanelProps): React.JSX.Element {
       setMessages((prev) => [...prev, assistantMessage])
       if (typeof pendo !== 'undefined') {
         pendo.trackAgent('agent_response', {
-          agentId: '5GE6Dud31kyChNs2dKrCrqAhkQU',
+          agentId: 'XorcvsIg4tL10T8II4xvBoQolu8',
           conversationId: conversationIdRef.current,
           messageId: assistantMessage.id,
           content: fullReply,
